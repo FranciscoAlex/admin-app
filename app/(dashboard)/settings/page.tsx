@@ -189,10 +189,6 @@ function BotTab({ config, onSave, saving }: { config: Config; onSave(vals: Confi
   }
 
   const botEnabled = cfgVal(form, 'bot_enabled', 'true') === 'true'
-  const botAccounts = cfgVal(form, 'bot_account_email', '')
-    .split(/[,;]/)
-    .map(e => e.trim())
-    .filter(Boolean)
 
   return (
     <Stack spacing={3}>
@@ -268,23 +264,14 @@ function BotTab({ config, onSave, saving }: { config: Config; onSave(vals: Confi
             />
           </Box>
 
-          <Box>
-            <TextField
-              label="Contas do bot"
-              size="small"
-              fullWidth
-              value={cfgVal(form, 'bot_account_email', '')}
-              onChange={e => set('bot_account_email', e.target.value)}
-              helperText="Emails dos utilizadores que publicam os posts, separados por vírgula. Cada um deve existir na base de dados. Com mais do que uma conta, o bot alterna entre elas a cada publicação."
-            />
-            {botAccounts.length > 1 && (
-              <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', mt: 1 }}>
-                {botAccounts.map(email => (
-                  <Chip key={email} label={email} size="small" variant="outlined" />
-                ))}
-              </Box>
-            )}
-          </Box>
+          <TextField
+            label="Email da conta bot"
+            size="small"
+            fullWidth
+            value={cfgVal(form, 'bot_account_email', '')}
+            onChange={e => set('bot_account_email', e.target.value)}
+            helperText="O utilizador cujos posts são publicados pelo bot. Deve existir na base de dados."
+          />
         </Stack>
       </Box>
 
